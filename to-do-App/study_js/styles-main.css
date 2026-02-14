@@ -1,0 +1,12 @@
+.main-container{
+    border: 2px solid black;
+    height: 80vh;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-container{
+    border: 2px solid black;
+    padding: 20px;
+}

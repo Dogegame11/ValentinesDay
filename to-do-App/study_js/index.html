@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" href="styles-header.css" />
+    <link rel="stylesheet" href="styles-main.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="left-side">
+          <h1>To-Do App</h1>
+        </div>
+        <div class="center-side">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="main-container">
+        <div class="task-container">
+          <h1>Your Tasks:</h1>
+          <ul id="task-list"></ul>
+          <button id="clear-btn">Clear all</button>
+        </div>
+        <div class="create-container">
+          <h1>Create a new task</h1>
+          <form id="task-form">
+            <input
+              type="text"
+              size="50"
+              id="task-input"
+              placeholder="Enter a new task"
+              required
+            />
+            <button id="submit" type="submit">Add Task</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

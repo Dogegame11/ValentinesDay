@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .searchContainer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px;
+      }
+
+      .searchBar {
+        flex: 1;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+
+      .clearButton {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: blue;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .clearButton:hover {
+        background-color: #d32f2f;
+      }
+
+      .bottom {
+        border: 2px solid black;
+        background-color: lime;
+        align-self: end;
+      }
+    </style>
+  </head>
+  <body>
+    <ex-element></ex-element>
+    <ex-element></ex-element>
+    <ex-element class="searchContainer bottom"></ex-element>
+    <ex-element class="searchContainer bottom"></ex-element>
+    <inline-circle style="width: 50px; height: 50px"></inline-circle>
+    <button class="clear">clear</button>
+
+    <script>
+      const clearBtn = document.querySelector(".clear");
+
+      customElements.define(
+        "ex-element",
+        class MyButton extends HTMLElement {
+          connectedCallback() {
+            this.innerHTML = `
+            <div class="searchContainer">
+      <input type="text" 
+      class="searchBar" 
+      placeholder="Search..." />
+      <div class="clearButton">Clear</div>
+    </div>`;
+            const search = document.querySelector(".searchBar");
+            const clearBtn = document.querySelector(".clearButton");
+
+            clearBtn.onclick = () => {
+              search.value = "";
+            };
+          }
+        }
+      );
+
+      customElements.define(
+        "inline-circle",
+        class InlineCircle extends HTMLElement {
+          connectedCallback() {
+            this.style.display = "inline-block";
+            this.style.borderRadius = "50%";
+            this.style.border = "solid black 2px";
+            this.style.transform = "TranslateY(10%)";
+            this.style.cursor = "pointer";
+
+            this.onclick = () => {
+              this.style.backgroundColor = "red";
+            };
+
+            if (!this.style.width) {
+              this.style.width = "20px";
+              this.style.height = "20px";
+            }
+
+            clearBtn.onclick = () => {
+              this.style.backgroundColor = "transparent";
+            };
+          }
+        }
+      );
+    </script>
+  </body>
+</html>
